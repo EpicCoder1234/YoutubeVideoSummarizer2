@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Video Summarizer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Marked.js for parsing markdown in chat/summary -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI YouTube Summarizer</h1>
+            <p>Get detailed, timestamped summaries and chat with your video.</p>
+        </header>
+
+        <section class="input-section">
+            <form id="summarize-form">
+                <input type="url" id="youtube-url" placeholder="https://www.youtube.com/watch?v=..." required>
+                <button type="submit" id="summarize-btn">Summarize</button>
+            </form>
+            <div id="loading-indicator" class="hidden">
+                <div class="spinner"></div>
+                <span>Analyzing and summarizing video...</span>
+            </div>
+            <div id="error-message" class="hidden error"></div>
+        </section>
+
+        <section id="results-section" class="hidden">
+            <div class="summary-container">
+                <h2>Video Summary</h2>
+                <div id="summary-content" class="markdown-body"></div>
+            </div>
+
+            <div class="chat-container">
+                <h2>Ask Questions</h2>
+                <div id="chat-history" class="chat-history">
+                    <div class="chat-message system">
+                        <div class="message-content">What would you like to know about this video?</div>
+                    </div>
+                </div>
+                <form id="chat-form">
+                    <input type="text" id="chat-input" placeholder="Ask a follow-up question..." required autocomplete="off">
+                    <button type="submit" id="chat-submit" title="Send message">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
